@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="359.510755pt" height="239.04pt" viewBox="0 0 359.510755 239.04" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-12T19:18:10.073646</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 239.04 
+L 359.510755 239.04 
+L 359.510755 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 259.005852 89.274931 
+C 252.869045 73.093502 241.950303 59.156758 227.707712 49.325807 
+C 213.46512 39.494856 196.562199 34.227692 179.256159 34.227692 
+L 179.256159 66.638769 
+C 189.985903 66.638769 200.465715 69.904411 209.296122 75.9996 
+C 218.126528 82.09479 224.896148 90.735572 228.700968 100.768057 
+z
+" style="fill: #e08a3c; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 158.844373 202.333868 
+C 173.945863 206.056051 189.781683 205.577543 204.630881 200.950346 
+C 219.480079 196.323149 232.784526 187.721182 243.098368 176.079262 
+C 253.412209 164.437341 260.347784 150.193046 263.15137 134.894368 
+C 265.954957 119.595691 264.521179 103.817654 259.005852 89.274931 
+L 228.700968 100.768057 
+C 232.120471 109.784546 233.009414 119.566928 231.27119 129.052108 
+C 229.532966 138.537288 225.23291 147.368752 218.838328 154.586742 
+C 212.443747 161.804733 204.194989 167.137952 194.988486 170.006814 
+C 185.781984 172.875677 175.963775 173.172352 166.600852 170.864598 
+z
+" style="fill: #9c6b43; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 133.670335 47.431787 
+C 119.537885 56.368607 108.340642 69.267039 101.478116 84.514945 
+C 94.615591 99.762851 92.386122 116.69735 95.068364 133.201848 
+C 97.750606 149.706347 105.227953 165.063335 116.565832 177.353387 
+C 127.903711 189.64344 142.609225 198.332264 158.844373 202.333868 
+L 166.600852 170.864598 
+C 156.53506 168.383603 147.417641 162.996532 140.388156 155.3767 
+C 133.358671 147.756868 128.722716 138.235535 127.059726 128.002746 
+C 125.396736 117.769957 126.779007 107.270567 131.033772 97.816866 
+C 135.288538 88.363164 142.230829 80.366136 150.992948 74.825308 
+z
+" style="fill: #5c3a21; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 145.824422 41.05283 
+C 143.717198 41.950634 141.646995 42.932958 139.618847 43.997412 
+C 137.590699 45.061866 135.606253 46.207587 133.670335 47.431787 
+L 150.992948 74.825308 
+C 152.193217 74.066304 153.423574 73.355957 154.681025 72.695996 
+C 155.938477 72.036034 157.222003 71.426993 158.528482 70.870355 
+z
+" style="fill: #c9a07a; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 179.256159 34.227692 
+C 173.525819 34.227692 167.810039 34.805179 162.195506 35.951394 
+C 156.580973 37.097609 151.096216 38.806729 145.824422 41.05283 
+L 158.528482 70.870355 
+C 161.796994 69.477772 165.197543 68.418118 168.678554 67.707464 
+C 172.159564 66.996811 175.703348 66.638769 179.256159 66.638769 
+z
+" style="fill: #d9cbbb; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #2b1d14" x="179.256159" y="117.690163" transform="rotate(-0 179.256159 117.690163)">78</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4a3a2e" x="179.256159" y="136.348794" transform="rotate(-0 179.256159 136.348794)">odgovora</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 287.840995 38.796678 
+L 227.223196 38.796678 
+L 227.223196 50.027749 
+" style="fill: none; stroke: #8c7a6b; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #2b1d14" transform="translate(291.842005 32.300242)">Prihvatio/la bih</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #2b1d14" transform="translate(291.842005 41.124022)">bez provjere</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #2b1d14" transform="translate(291.842005 51.076317)">19,2 %</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 287.840476 184.563151 
+L 242.459946 184.563151 
+L 242.459946 175.513669 
+" style="fill: none; stroke: #8c7a6b; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #2b1d14" transform="translate(291.842005 177.177262)">Drugi AI alat</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #2b1d14" transform="translate(291.842005 187.779948)">ili internet</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #2b1d14" transform="translate(291.842005 196.84279)">34,6 %</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 70.669134 135.254126 
+L 95.910242 135.254126 
+L 95.910242 133.06503 
+" style="fill: none; stroke: #8c7a6b; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #2b1d14" transform="translate(20.652187 128.772456)">Udžbenik ili</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #2b1d14" transform="translate(8.64 137.581469)">dokumentacija</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #2b1d14" transform="translate(38.652187 147.533764)">37,2 %</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 70.667424 59.238873 
+L 140.01522 59.238873 
+L 140.01522 44.752638 
+" style="fill: none; stroke: #8c7a6b; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #2b1d14" transform="translate(27.156094 52.742437)">Nastavnik</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #2b1d14" transform="translate(31.651875 61.566216)">ili kolega</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #2b1d14" transform="translate(43.657031 71.518511)">2,6 %</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 70.670298 23.416103 
+L 162.366112 23.416103 
+L 162.366112 36.78708 
+" style="fill: none; stroke: #8c7a6b; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #2b1d14" transform="translate(28.146094 16.030215)">Ne bih ga</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #2b1d14" transform="translate(28.659375 26.6329)">koristio/la</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #2b1d14" transform="translate(43.657031 35.695742)">6,4 %</text>
+   </g>
+  </g>
+ </g>
+</svg>

@@ -47,7 +47,9 @@ g = D.stav_strucno_tocno >= 4
 a, b = D.loc[g, 'otkrivene'], D.loc[~g, 'otkrivene']
 u = stats.mannwhitneyu(a, b, alternative='two-sided', method='asymptotic')
 n1, n2 = len(a), len(b)
-z = (u.statistic - n1 * n2 / 2) / np.sqrt(n1 * n2 * (n1 + n2 + 1) / 12)
+# z uz korekciju za izjednačene rangove (ista aproksimacija iz koje SciPy računa p)
+_, t = np.unique(np.r_[a, b], return_counts=True); nn = n1 + n2
+z = (u.statistic - n1 * n2 / 2) / np.sqrt(n1 * n2 / 12 * ((nn + 1) - (t ** 3 - t).sum() / (nn * (nn - 1))))
 out['strucno_skupine'] = dict(n_slaze=n1, M_slaze=a.mean(), n_ostali=n2, M_ostali=b.mean(),
                               U=u.statistic, z=z, p=u.pvalue, r=abs(z) / np.sqrt(n1 + n2))
 

@@ -1,7 +1,7 @@
 """
 06 – Grafovi (Slike 1–9 u radu).
 
-Izlaz: figures/slika1.png … figures/slika9.png
+Izlaz: figures/slika1.png … figures/slika9.png (i ista slika u SVG formatu za umetanje u Word)
 """
 import json, matplotlib, matplotlib.ticker
 matplotlib.use('Agg')
@@ -28,6 +28,11 @@ hr = lambda x, d=1: f'{Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-d), r
 N = len(D)
 OUT = str(FIG) + '/'
 
+def save(fig, name):
+    for ext in ('png', 'svg'):
+        fig.savefig(OUT + f'{name}.{ext}', facecolor='white', bbox_inches='tight', pad_inches=0.12)
+    plt.close(fig)
+
 def style(ax, grid_axis='y'):
     ax.spines['top'].set_visible(False); ax.spines['right'].set_visible(False)
     (ax.yaxis if grid_axis == 'y' else ax.xaxis).grid(True, color='#e5e5e5', lw=0.8); ax.set_axisbelow(True)
@@ -49,7 +54,7 @@ bars = ax.bar(range(6), vals, color=cols, width=0.65)
 label_bars(ax, bars, vals, lambda v: f'{hr(v)} %', 1.5)
 ax.set_xticks(range(6)); ax.set_xticklabels(names); ax.set_ylim(0, 100); ax.set_ylabel('Točnih procjena (%)')
 ax.legend([plt.Rectangle((0, 0), 1, 1, color=BLUE), plt.Rectangle((0, 0), 1, 1, color=ORANGE)], ['Točno objašnjenje', 'Objašnjenje s pogreškom'], frameon=False, loc='upper left')
-style(ax); fig.tight_layout(); fig.savefig(OUT + 'slika1.png', facecolor='white', bbox_inches='tight', pad_inches=0.12); plt.close(fig)
+style(ax); fig.tight_layout(); save(fig, 'slika1')
 
 # 2. Histogrami ukupnog rezultata i otkrivenih pogresaka
 fig, axs = plt.subplots(1, 2, figsize=(8, 3.4), dpi=200, gridspec_kw={'width_ratios': [7, 5]})
@@ -60,7 +65,7 @@ for ax, col, k, t in [(axs[0], 'ukupno', 7, 'Ukupno točnih procjena (0–6)'), 
     ax.set_xticks(range(k)); ax.set_xlabel(t); ax.set_ylim(0, max(cnt) + 2)
     ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True)); style(ax)
 axs[0].set_ylabel('Broj sudionika')
-fig.tight_layout(); fig.savefig(OUT + 'slika2.png', facecolor='white', bbox_inches='tight', pad_inches=0.12); plt.close(fig)
+fig.tight_layout(); save(fig, 'slika2')
 
 # 3. Otkrivene pogreske vs prepoznata tocna vs lazne uzbune (postotak, 95 % CI)
 series = [('Otkrivene\npogreške', D.otkrivene / 4 * 100, ORANGE), ('Prepoznata točna\nobjašnjenja', D.tocna_prep / 2 * 100, BLUE),
@@ -69,9 +74,9 @@ fig, ax = plt.subplots(figsize=(6.2, 4), dpi=200)
 ms, hs = zip(*[ci_mean(s) for _, s, _ in series])
 bars = ax.bar(range(3), ms, yerr=hs, color=[c for *_, c in series], width=0.6, capsize=6, error_kw={'lw': 1.2, 'ecolor': '#3B2416'})
 for b, m, h in zip(bars, ms, hs):
-    ax.text(b.get_x() + b.get_width() / 2, m + h + 2, f'{hr(m)} %', ha='center', fontsize=9)
-ax.set_xticks(range(3)); ax.set_xticklabels([n for n, *_ in series]); ax.set_ylim(0, 100); ax.set_ylabel('Prosječni postotak (%)')
-style(ax); fig.tight_layout(); fig.savefig(OUT + 'slika3.png', facecolor='white', bbox_inches='tight', pad_inches=0.12); plt.close(fig)
+    ax.text(b.get_x() + b.get_width() / 2, m + h + 3, f'{hr(m)} %', ha='center', fontsize=9)
+ax.set_xticks(range(3)); ax.set_xticklabels([n for n, *_ in series]); ax.set_ylim(0, 110); ax.set_yticks(range(0, 101, 20)); ax.set_ylabel('Prosječni postotak (%)')
+style(ax); fig.tight_layout(); save(fig, 'slika3')
 
 # 4. Sigurnost prema ishodu procjene (aritmeticke sredine svih procjena, 95 % CI)
 L = pd.read_csv(RES / 'long.csv')
@@ -83,7 +88,7 @@ for b_, v, h, (c, _) in zip(bars, ms, hs, cats):
     ax.text(b_.get_x() + b_.get_width() / 2, v + h + 0.08, hr(v, 2), ha='center', fontsize=9)
 ax.set_xticks(range(3)); ax.set_xticklabels([f'{l}\nn = {int((L.kat == c).sum())}' for c, l in cats]); ax.set_ylim(1, 5); ax.set_yticks([1, 2, 3, 4, 5])
 ax.set_ylabel('Sigurnost u procjenu (1–5)'); style(ax)
-fig.tight_layout(); fig.savefig(OUT + 'slika4.png', facecolor='white', bbox_inches='tight', pad_inches=0.12); plt.close(fig)
+fig.tight_layout(); save(fig, 'slika4')
 
 # 5. Uvjerljivost po objasnjenju (M, 95 % CI)
 fig, ax = plt.subplots(figsize=(7.5, 4), dpi=200)
@@ -93,33 +98,28 @@ for b, v, h in zip(bars, ms, hs):
     ax.text(b.get_x() + b.get_width() / 2, v + h + 0.06, hr(v, 2), ha='center', fontsize=9)
 ax.set_xticks(range(6)); ax.set_xticklabels(names); ax.set_ylim(1, 5); ax.set_yticks([1, 2, 3, 4, 5]); ax.set_ylabel('Uvjerljivost (1–5)')
 ax.legend([plt.Rectangle((0, 0), 1, 1, color=BLUE), plt.Rectangle((0, 0), 1, 1, color=ORANGE)], ['Točno objašnjenje', 'Objašnjenje s pogreškom'], frameon=False, loc='lower center', bbox_to_anchor=(0.5, 1.0), ncol=2)
-style(ax); fig.tight_layout(); fig.savefig(OUT + 'slika5.png', facecolor='white', bbox_inches='tight', pad_inches=0.12); plt.close(fig)
+style(ax); fig.tight_layout(); save(fig, 'slika5')
 
-# 6. Toplinska karta Spearmanovih korelacija
-from matplotlib.colors import LinearSegmentedColormap
+# 6. Spearmanove korelacije s brojem otkrivenih pogresaka (vodoravni stupci)
 HV = [('znanje_inf', 'Samoprocjena znanja'), ('ai_ucestalost', 'Korištenje AI alata'), ('provjera_ucestalost', 'Učestalost provjere'),
-      ('M_pozn', 'Poznatost pojmova'), ('M_sig', 'Sigurnost'), ('M_uvj', 'Uvjerljivost'), ('stav_strucno_tocno', '„Stručno = točno”'),
-      ('stav_prepoznajem', '„Mogu prepoznati pogrešku”'), ('ukupno', 'Ukupno točnih'), ('otkrivene', 'Otkrivene pogreške'), ('ne_mogu', '„Ne mogu procijeniti”')]
-k = len(HV); M = np.full((k, k), np.nan); P = np.full((k, k), np.nan)
-for i in range(k):
-    for j in range(i):
-        r_, p_ = stats.spearmanr(D[HV[i][0]], D[HV[j][0]]); M[i, j] = r_; P[i, j] = p_
-cmap = LinearSegmentedColormap.from_list('smedje_narancasto', ['#4A2A14', '#9C6B43', '#E8D8C3', '#F7F1E8', '#F6C9A0', '#E8853A', '#A84A12'])
-fig, ax = plt.subplots(figsize=(6.6, 5.6), dpi=200)
-im = ax.imshow(np.ma.masked_invalid(M), cmap=cmap, vmin=-1, vmax=1)
-for i in range(k):
-    for j in range(i):
-        v = M[i, j]; star = '*' if P[i, j] < 0.05 else ''
-        ax.text(j, i, ('0,00' if abs(v) < 0.005 else hr(v, 2).replace('-', '−')) + star, ha='center', va='center', fontsize=7.8,
-                color='white' if abs(v) >= 0.55 else '#2B1A0E', fontweight='bold' if star else 'normal')
-ax.set_xticks(range(k - 1)); ax.set_xticklabels([l for _, l in HV[:-1]], rotation=45, ha='right', fontsize=9)
-ax.set_yticks(range(1, k)); ax.set_yticklabels([l for _, l in HV[1:]], fontsize=9)
-ax.set_xlim(-0.5, k - 1.5); ax.set_ylim(k - 0.5, 0.5)
-for s in ax.spines.values(): s.set_visible(False)
-ax.tick_params(length=0)
-cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02); cb.set_label('Spearmanov ρ')
-cb.set_ticks([-1, -0.5, 0, 0.5, 1]); cb.set_ticklabels(['−1', '−0,5', '0', '0,5', '1']); cb.outline.set_visible(False)
-fig.tight_layout(); fig.savefig(OUT + 'slika6.png', facecolor='white', bbox_inches='tight', pad_inches=0.12); plt.close(fig)
+      ('M_pozn', 'Poznatost pojmova'), ('M_sig', 'Sigurnost u procjenu'), ('M_uvj', 'Uvjerljivost objašnjenja'),
+      ('stav_strucno_tocno', '„Stručno zvuči = točno”'), ('stav_prepoznajem', '„Mogu prepoznati pogrešku”'), ('ne_mogu', 'Odgovori „Ne mogu procijeniti”')]
+res = sorted([(l, *stats.spearmanr(D[c], D['otkrivene'])) for c, l in HV], key=lambda t: t[1])
+labs, rs, ps = zip(*res)
+cols = [(ORANGE if r_ > 0 else BLUE) if p_ < .05 else ('#F3C9A2' if r_ > 0 else '#CDB49C') for r_, p_ in zip(rs, ps)]
+fig, ax = plt.subplots(figsize=(5.4, 3.6), dpi=200)
+y = np.arange(len(rs))
+ax.barh(y, rs, color=cols, height=0.62, edgecolor=['none' if p_ < .05 else '#8C7A6B' for p_ in ps], linewidth=0.6)
+ax.axvline(0, color='#444444', lw=0.9)
+for yi, r_, p_ in zip(y, rs, ps):
+    ax.text(r_ + (0.03 if r_ >= 0 else -0.03), yi, hr(r_, 2).replace('-', '−') + ('*' if p_ < .05 else ''), va='center',
+            ha='left' if r_ >= 0 else 'right', fontsize=9, fontweight='bold' if p_ < .05 else 'normal')
+ax.set_yticks(y); ax.set_yticklabels(labs, fontsize=9)
+ax.set_xlim(-1, 1); ax.set_xticks([-1, -0.5, 0, 0.5, 1]); ax.set_xticklabels(['−1', '−0,5', '0', '0,5', '1'])
+ax.set_xlabel('Spearmanov ρ s brojem otkrivenih pogrešaka')
+ax.spines['left'].set_visible(False); ax.spines['top'].set_visible(False); ax.spines['right'].set_visible(False); ax.tick_params(axis='y', length=0)
+ax.xaxis.grid(True, color='#e5e5e5', lw=0.8); ax.set_axisbelow(True)
+save(fig, 'slika6')
 
 # 7. Otkrivene pogreske prema uvjerenju "strucno = tocno"
 g = D.stav_strucno_tocno >= 4
@@ -131,17 +131,33 @@ for b_, v, h, (_, x) in zip(bars, ms, hs, grp):
     ax.text(b_.get_x() + b_.get_width() / 2, v + h + 0.08, hr(v, 2), ha='center', fontsize=9)
 ax.set_xticks(range(2)); ax.set_xticklabels([f'{l}\nn = {len(x)}' for l, x in grp]); ax.set_ylim(0, 4); ax.set_yticks([0, 1, 2, 3, 4]); ax.set_ylabel('Otkrivene pogreške (0–4)')
 ax.set_xlabel('„Objašnjenja koja zvuče stručno obično su i točna.”'); style(ax)
-fig.tight_layout(); fig.savefig(OUT + 'slika7.png', facecolor='white', bbox_inches='tight', pad_inches=0.12); plt.close(fig)
+fig.tight_layout(); save(fig, 'slika7')
 
-# 8. Postupanje - ukupno za sva objasnjenja
+# 8. Postupanje - ukupno za sva objasnjenja (prstenasti grafikon)
 lab = ['Prihvatio/la bih\nbez provjere', 'Drugi AI alat\nili internet', 'Udžbenik ili\ndokumentacija', 'Nastavnik\nili kolega', 'Ne bih ga\nkoristio/la']
 allp = pd.concat([D[f'o{i}_postupak'] for i in range(1, 7)])
-p = [100 * (allp == k).mean() for k in range(1, 6)]
-fig, ax = plt.subplots(figsize=(7.5, 4), dpi=200)
-bars = ax.bar(range(5), p, color=[ORANGE, BLUE, BLUE, BLUE, GRAY], width=0.65)
-label_bars(ax, bars, p, lambda v: f'{hr(v)} %', 0.8)
-ax.set_xticks(range(5)); ax.set_xticklabels(lab, fontsize=9); ax.set_ylabel('Postotak svih odgovora (%)'); ax.set_ylim(0, max(p) + 8)
-style(ax); fig.tight_layout(); fig.savefig(OUT + 'slika8.png', facecolor='white', bbox_inches='tight', pad_inches=0.12); plt.close(fig)
+cnt = [int((allp == k).sum()) for k in range(1, 6)]; pct = [100 * c / len(allp) for c in cnt]
+colors = [ORANGE, '#9C6B43', '#5C3A21', '#C9A07A', '#D9CBBB']
+keep = [k for k in range(5) if cnt[k] > 0]
+fig, ax = plt.subplots(figsize=(6.4, 4.0), dpi=200)
+wedges, _ = ax.pie([cnt[k] for k in keep], colors=[colors[k] for k in keep], startangle=90, counterclock=False,
+                   wedgeprops=dict(width=0.38, edgecolor='white', linewidth=2))
+ax.text(0, 0.07, str(len(allp)), ha='center', va='center', fontsize=16, fontweight='bold', color='#2B1D14')
+ax.text(0, -0.17, 'odgovora', ha='center', va='center', fontsize=9, color='#4A3A2E')
+# položaj natpisa: razmakni natpise na istoj strani da se ne preklapaju
+pos = []
+for w, k in zip(wedges, keep):
+    ang = np.deg2rad((w.theta2 + w.theta1) / 2); pos.append([k, np.cos(ang), np.sin(ang), 1.15 * np.sin(ang)])
+for side in (1, -1):
+    grp = sorted([q for q in pos if np.sign(q[1]) == side or (q[1] == 0 and side == 1)], key=lambda q: -q[3])
+    for a_, b_ in zip(grp, grp[1:]):
+        if a_[3] - b_[3] < 0.42: b_[3] = a_[3] - 0.42
+for k, xx, yy, ty in pos:
+    ax.annotate(f'{lab[k]}\n{hr(pct[k])} %', xy=(0.99 * xx, 0.99 * yy), xytext=(1.32 * np.sign(xx), ty), ha='left' if xx >= 0 else 'right',
+                va='center', fontsize=9, color='#2B1D14', linespacing=1.15,
+                arrowprops=dict(arrowstyle='-', color='#8C7A6B', lw=0.8, connectionstyle='angle,angleA=0,angleB=90', shrinkA=2, shrinkB=0))
+ax.set_aspect('equal'); ax.set_xlim(-1.35, 1.35); ax.set_ylim(-1.3, 1.3)
+save(fig, 'slika8')
 
 # 9. Stavovi - postotak slaganja
 st = sorted(R['stavovi'], key=lambda s: s[6])
@@ -159,5 +175,5 @@ for b_, s in zip(bars, st):
     ax.text(b_.get_width() + 1, b_.get_y() + b_.get_height() / 2, f'{hr(s[6])} %', va='center', fontsize=9)
 ax.set_yticks(range(8)); ax.set_yticklabels([short[s[0]] for s in st]); ax.set_xlim(0, 100)
 ax.set_xlabel('Slaže se ili se potpuno slaže (%)'); style(ax, 'x')
-fig.tight_layout(); fig.savefig(OUT + 'slika9.png', facecolor='white', bbox_inches='tight', pad_inches=0.12); plt.close(fig)
+fig.tight_layout(); save(fig, 'slika9')
 print('ok')

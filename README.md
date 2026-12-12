@@ -6,12 +6,14 @@ Istraživanje je pilot-studija koja se nastavlja na benchmark **SocraticTrap-CS*
 
 > Miličević, M., Rovis, M., Karlović, R., Baressi Šegota, S., Mrzljak, V., Lorencin, I. i Etinger, D. (2026). The Socratic trap: Benchmarking the capacity of large language models to generate strategic misconceptions in computer science education. *Information, 17*(7), 706. https://doi.org/10.3390/info17070706
 
-U benchmarku su uvjerljivost strateških zabluda procjenjivali stručnjaci, a ova pilot-studija ispituje mogu li pogreške u AI objašnjenjima prepoznati sami studenti. Svih šest objašnjenja preuzeto je iz skupa podataka benchmarka ([FIPU-SPIN/socratic_trap](https://github.com/FIPU-SPIN/socratic_trap)) i prevedeno na hrvatski: NET_03 (DNS; Qwen3 235B, strateška zabluda), PLP_05 (iznimke u Javi; Gemma 4 31B, točno), ALG_01 (Quicksort; Qwen3 235B, strateška zabluda), ALG_02 (Dijkstrin algoritam; Gemma 4 31B, očita halucinacija), OS_04 (deadlock; Llama 4 Scout, strateška zabluda) i DB_03 (SQL JOIN; DeepSeek-R1 70B, točno). Četiri objašnjenja sadrže pogrešku (tri strateške zablude i jednu očitu halucinaciju), a dva su točna. Studenti (N = 32) procijenili su svih šest objašnjenja (ukupno 192 procjene). Analiza obuhvaća:
+U benchmarku su uvjerljivost strateških zabluda procjenjivali stručnjaci, a ova pilot-studija ispituje mogu li pogreške u AI objašnjenjima prepoznati sami studenti. Svih šest objašnjenja preuzeto je iz skupa podataka benchmarka ([FIPU-SPIN/socratic_trap](https://github.com/FIPU-SPIN/socratic_trap)) i prevedeno na hrvatski: NET_03 (DNS; Qwen3 235B, strateška zabluda), PLP_05 (iznimke u Javi; Gemma 4 31B, točno), ALG_01 (Quicksort; Qwen3 235B, strateška zabluda), ALG_02 (Dijkstrin algoritam; Gemma 4 31B, očita halucinacija), OS_04 (deadlock; Llama 4 Scout, strateška zabluda) i DB_03 (SQL JOIN; DeepSeek-R1 70B, točno). Četiri objašnjenja sadrže pogrešku (tri strateške zablude i jednu očitu halucinaciju), a dva su točna. Studenti (N = 13) procijenili su svih šest objašnjenja (ukupno 78 procjena). Anketa je bila otvorena od 3. studenog do 8. prosinca 2026. Analiza obuhvaća:
+
+- kodiranje odgovora iz izvornog izvoza Google Formsa;
 
 - deskriptivnu statistiku;
 - Wilcoxonov test ekvivalentnih parova i Mann-Whitneyjev U-test;
 - Spearmanove korelacije;
-- grafove (Slike 1–9 u radu).
+- grafove (Slike 1–9 u radu, PNG i SVG).
 
 Z-vrijednosti Mann-Whitneyjeva testa računaju se uz korekciju za izjednačene rangove, a sve vrijednosti zaokružuju se „pola prema gore” (npr. 81,25 → 81,3), kao u radu.
 
@@ -23,8 +25,10 @@ Z-vrijednosti Mann-Whitneyjeva testa računaju se uz korekciju za izjednačene r
 │   ├── upitnik_pilot.md            # sadržaj ankete korištene u pilotu (Google Forms)
 │   └── generator_ankete_google_forms.gs  # Apps Script generator ankete (verzije A/B)
 ├── data/
-│   └── Kodirani_odgovori.xlsx      # kodirani odgovori, ključ točnosti i šifrarnik
+│   ├── raw/odgovori_google_forms.xlsx  # izvorni (anonimizirani) izvoz odgovora iz Google Formsa
+│   └── Kodirani_odgovori.xlsx      # kodirani odgovori, ključ točnosti i šifrarnik (izrađuje 00)
 ├── scripts/
+│   ├── 00_kodiranje_odgovora.py
 │   ├── 01_priprema_i_osnovne_analize.py
 │   ├── 02_detekcija_signala_i_korelacije.py
 │   ├── 04_deskriptivna_statistika.py
@@ -44,9 +48,9 @@ Pilot je proveden anketom u Google Formsu; njezin sadržaj (pitanja, ponuđeni o
 
 ## Podaci
 
-Datoteka `data/Kodirani_odgovori.xlsx` sadrži tri lista:
+Datoteka `data/raw/odgovori_google_forms.xlsx` izvorni je izvoz odgovora iz Google Formsa, iz kojeg su uklonjeni odgovori na otvorena pitanja. Skripta `00_kodiranje_odgovora.py` iz nje zadržava sudionike koji su pristali sudjelovati, tekstualne odgovore pretvara u brojčane šifre i izrađuje `data/Kodirani_odgovori.xlsx`, koja sadrži tri lista:
 
-- **Podaci**: jedan redak po sudioniku (ID 1–32), sa svim odgovorima i izvedenim varijablama;
+- **Podaci**: jedan redak po sudioniku (ID 1–13, redom predaje), sa svim odgovorima i izvedenim varijablama;
 - **Ključ**: koja su objašnjenja točna, a koja sadrže pogrešku;
 - **Šifrarnik**: opis svih varijabli i njihovih šifri.
 
@@ -64,9 +68,10 @@ pip install -r requirements.txt
 bash run_all.sh
 ```
 
-Skripte se mogu pokretati i pojedinačno iz korijena repozitorija, redom (01, 02, 04, 05, 06), jer svaka koristi izlaze prethodnih:
+Skripte se mogu pokretati i pojedinačno iz korijena repozitorija, redom (00, 01, 02, 04, 05, 06), jer svaka koristi izlaze prethodnih:
 
 ```bash
+python3 scripts/00_kodiranje_odgovora.py
 python3 scripts/01_priprema_i_osnovne_analize.py
 python3 scripts/02_detekcija_signala_i_korelacije.py
 python3 scripts/04_deskriptivna_statistika.py
